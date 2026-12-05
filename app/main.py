@@ -38,6 +38,11 @@ def _buscar_ou_404(id: int) -> dict:
     return tarefa
 
 
+@app.get("/tarefas")
+def listar():
+    return list(_tarefas.values())
+
+
 @app.get("/tarefas/{id}")
 def obter(id: int):
     return _buscar_ou_404(id)
