@@ -29,3 +29,15 @@ def criar(tarefa: TarefaIn):
     _tarefas[_proximo_id] = nova
     _proximo_id += 1
     return nova
+
+
+def _buscar_ou_404(id: int) -> dict:
+    tarefa = _tarefas.get(id)
+    if tarefa is None:
+        raise HTTPException(status_code=404, detail="Tarefa não encontrada")
+    return tarefa
+
+
+@app.get("/tarefas/{id}")
+def obter(id: int):
+    return _buscar_ou_404(id)
